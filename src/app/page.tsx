@@ -26,7 +26,11 @@ export default function Home() {
     setResult("");
 
     try {
-      const response = await fetch("/generate", {
+      const apiBase = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "").replace(
+        /\/$/,
+        "",
+      );
+      const response = await fetch(`${apiBase}/generate`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
